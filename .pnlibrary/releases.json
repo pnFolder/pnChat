@@ -3,6 +3,29 @@
   "product": "pnchat",
   "releases": [
     {
+      "version": "1.2.2",
+      "channel": "stable",
+      "description": "Переход на pnLibrary 0.1.0-dev.7 (API 3): нужна новая библиотека; плагин не будет обновляться на старой.",
+      "changelogUrl": "https://github.com/PnFolder/pnChat/blob/main/.pnlibrary/changelogs/1.2.2.md",
+      "publishedAt": "2026-11-28T17:19:19Z",
+      "api": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "artifacts": [
+        {
+          "file": "pnChat-1.2.2.jar",
+          "platform": "BUKKIT",
+          "java": {
+            "minimum": 21
+          },
+          "url": "https://github.com/PnFolder/pnChat/releases/download/v1.2.2/pnChat-1.2.2.jar",
+          "sha256": "067d6594ce03da2e853e997ed4806e95787ec27ece19b213b7be0e6a61746cea",
+          "size": 431958
+        }
+      ]
+    },
+    {
       "version": "1.2.0",
       "channel": "stable",
       "description": "Переход на pnLibrary 0.1.0-dev.6 (API 2): нужна новая библиотека.",
