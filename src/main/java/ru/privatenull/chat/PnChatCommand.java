@@ -1,5 +1,6 @@
 package ru.privatenull.chat;
 
+import net.kyori.adventure.identity.Identity;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
@@ -11,7 +12,6 @@ import org.pnfolder.pnlibrary.api.commands.error.NoPermission;
 import org.pnfolder.pnlibrary.api.commands.error.PlayerOnly;
 import ru.privatenull.pnChatPlugin;
 
-import java.util.UUID;
 import java.util.function.Consumer;
 
 /** Команда /pnchat (reload, ac) на библиотечных командах pnLibrary. */
@@ -46,15 +46,11 @@ public final class PnChatCommand {
     }
 
     private static Player player(CommandContext context) {
-        try {
-            return Bukkit.getPlayer(UUID.fromString(context.getSender().getId()));
-        } catch (IllegalArgumentException ignored) {
-            return null;
-        }
+        return context.getSender().get(Identity.UUID).map(Bukkit::getPlayer).orElse(null);
     }
 
     private static void send(CommandContext context, String legacy) {
         Component text = LegacyComponentSerializer.legacySection().deserialize(ChatUtils.color(legacy));
-        context.getSender().send(text);
+        context.getSender().sendMessage(text);
     }
 }
