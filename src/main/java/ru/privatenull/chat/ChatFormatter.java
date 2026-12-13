@@ -93,15 +93,17 @@ public class ChatFormatter {
         String effectiveFormat = addImplicitPrefix(format, effectivePrefix);
 
         String formatWithNativePlaceholders = effectiveFormat
-                .replace("{player}", chatName)
-                .replace("{display_name}", displayName)
-                .replace("{real_name}", player.getName())
-                .replace("{world}", player.getWorld().getName())
                 .replace("{luckperms_prefix}", effectivePrefix)
                 .replace("{prefix}", effectivePrefix)
                 .replace("%luckperms_prefix%", effectivePrefix);
 
-        String formatWithExternalPlaceholders = applyPlaceholdersSoft(player, formatWithNativePlaceholders);
+        // Ник, мир и сообщение подставляем ПОСЛЕ PlaceholderAPI: игрок не должен уметь
+        // вписать в ник «%что-то%» и получить его раскрытым.
+        String formatWithExternalPlaceholders = applyPlaceholdersSoft(player, formatWithNativePlaceholders)
+                .replace("{player}", chatName)
+                .replace("{display_name}", displayName)
+                .replace("{real_name}", player.getName())
+                .replace("{world}", player.getWorld().getName());
         String built = formatWithExternalPlaceholders.replace("{message}", processedMessage);
         String result = ChatUtils.color(built);
         return allowHexColors ? ChatUtils.translateHex(result) : result;

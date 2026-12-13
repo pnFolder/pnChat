@@ -25,7 +25,7 @@ public class ChatModerationService {
     private static final Pattern URL_PATTERN = Pattern.compile(
             "(?i)(?:https?://|www\\.)\\S+|(?:discord\\.gg|discord\\.com/invite|t\\.me)/\\S+|\\b(?:[a-z0-9-]+\\.)+[a-z]{2,}(?:/\\S*)?");
     private static final Pattern OBFUSCATED_PROFANITY = Pattern.compile(
-            "(?iu)(?:^|[^a-zа-я0-9])(?:х[уy]й|п[и1u]зд\\w*|[еёe3]б\\w*|бл[я9@]т\\w*|"
+            "(?iu)(?:^|[^a-zа-я0-9])(?:х[уy]й|п[и1u]зд\\w*|[её3]б\\w*|бл[я9@]т\\w*|"
                     + "с[уy]к\\w*|долбо[еёe6]б\\w*|у[её]б\\w*|пид[о0]р\\w*|нигг?[еe3]р\\w*|"
                     + "f[\\W_]*u[\\W_]*c[\\W_]*k|n[\\W_]*i[\\W_]*g[\\W_]*g[\\W_]*e[\\W_]*r)(?:$|[^a-zа-я0-9])");
 
@@ -192,6 +192,11 @@ public class ChatModerationService {
         }
     }
 
+    /** Забыть данные игрока при выходе (антиспам), чтобы карта не росла. */
+    public void forget(UUID playerId) {
+        messageTimings.remove(playerId);
+    }
+
     public String sanitizeAndCheck(Player player, String message) {
         if (message == null || message.isBlank()) {
             return null;
@@ -266,7 +271,8 @@ public class ChatModerationService {
             }
         }
 
-        if (letters == 0) {
+        // Короткие «ОК», «ДА», «GG» капсом не считаются нарушением.
+        if (letters < 8) {
             return false;
         }
 

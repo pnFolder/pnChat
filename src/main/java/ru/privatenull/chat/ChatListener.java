@@ -5,6 +5,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import ru.privatenull.integration.Tasks;
 import ru.privatenull.pnChatPlugin;
 
@@ -64,5 +65,10 @@ public class ChatListener implements Listener {
         }
 
         Tasks.sync(() -> messageService.dispatchLocalChat(null, player, cleaned));
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        moderationService.forget(event.getPlayer().getUniqueId());
     }
 }
