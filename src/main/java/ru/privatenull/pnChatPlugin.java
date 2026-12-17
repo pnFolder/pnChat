@@ -16,6 +16,7 @@ import ru.privatenull.chat.ChatStyleService;
 import ru.privatenull.chat.PnChatCommand;
 import ru.privatenull.bootstrap.PnLibraryLifecycleListener;
 import ru.privatenull.integration.PnLibraryRuntime;
+import ru.privatenull.integration.discord.DiscordBridge;
 
 import java.io.File;
 import java.util.Map;
@@ -33,6 +34,7 @@ public final class pnChatPlugin extends JavaPlugin {
     private boolean pnLibraryReady;
     private PnLibraryRuntime pnRuntime;
     private FileConfiguration messagesConfig;
+    private DiscordBridge discordBridge = DiscordBridge.NONE;
 
     @Override
     public void onLoad() {
@@ -72,6 +74,7 @@ public final class pnChatPlugin extends JavaPlugin {
         moderationService = new ChatModerationService(this);
         messageService = new ChatMessageService(this, formatter);
         adminChatService = new AdminChatService(this);
+        connectDiscord();
 
         pnRuntime.registerCommand(PnChatCommand.create(this, adminChatService));
         ChatStyleCommandExecutor styleCommands = new ChatStyleCommandExecutor(this, styleService);
@@ -89,6 +92,7 @@ public final class pnChatPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        disconnectDiscord();
         PnLibraryRuntime closing = pnRuntime;
         pnRuntime = null;
         if (closing != null) {
@@ -109,7 +113,27 @@ public final class pnChatPlugin extends JavaPlugin {
         moderationService.reloadConfig();
         moderationService.loadLists();
         adminChatService.reloadConfig();
+        disconnectDiscord();
+        connectDiscord();
         Log.info("pnChat: конфигурация перезагружена.");
+    }
+
+    private void connectDiscord() {
+        discordBridge = DiscordBridge.create(this);
+        messageService.setDiscordBridge(discordBridge);
+    }
+
+    private void disconnectDiscord() {
+        DiscordBridge closing = discordBridge;
+        discordBridge = DiscordBridge.NONE;
+        if (messageService != null) {
+            messageService.setDiscordBridge(DiscordBridge.NONE);
+        }
+        try {
+            closing.close();
+        } catch (Throwable failure) {
+            Log.error("Не удалось отключить интеграцию с DiscordSRV", failure);
+        }
     }
 
     public String getMessage(String path, String defaultValue) {

@@ -39,3 +39,18 @@ spam-cooldown-ms: 1500
 spam-max-messages: 2
 caps-threshold: 0.7
 max-repeated-chars: 6
+
+# Интеграция с DiscordSRV (работает, только если DiscordSRV установлен).
+# pnChat сам передаёт в DiscordSRV сообщения, прошедшие модерацию (мут, мат, спам, ссылки),
+# поэтому RespectChatPlugins в конфиге DiscordSRV можно оставить true.
+discordsrv:
+  enabled: true
+  # Какой канал DiscordSRV (ключ из Channels в config.yml DiscordSRV) получает сообщения из канала pnChat.
+  # Пустая строка — не отправлять этот канал в Discord.
+  channels:
+    global: 'global'
+    local: ''
+    admin: ''
+  # Сообщения из Discord-канала, привязанного к admin, видят только игроки с admin-chat-permission,
+  # из остальных каналов — все игроки.
+  discord-to-game: true

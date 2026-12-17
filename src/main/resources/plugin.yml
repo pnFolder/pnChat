@@ -3,7 +3,7 @@ version: '${version}'
 main: ru.privatenull.pnChatPlugin
 api-version: '1.21'
 authors: [privatenull]
-softdepend: [pnLibrary, Essentials, LiteBans, AdvancedBan, CMI, LuckPerms, PlaceholderAPI, pnBans]
+softdepend: [pnLibrary, Essentials, LiteBans, AdvancedBan, CMI, LuckPerms, PlaceholderAPI, pnBans, DiscordSRV]
 commands:
   chatcolor:
     description: Устанавливает цвет чата игрока

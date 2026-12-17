@@ -13,6 +13,11 @@ repositories {
         name = 'papermc-repo'
         url = 'https://repo.papermc.io/repository/maven-public/'
     }
+    maven {
+        name = 'scarsz'
+        url = 'https://nexus.scarsz.me/content/groups/public/'
+        content { includeGroup 'com.discordsrv' }
+    }
 }
 
 def pnLibraryVersion = '0.1.0-dev.10'
@@ -23,6 +28,7 @@ dependencies {
     // only its public API is needed to compile.
     implementation "io.github.pnfolder:pnlibrary-bootstrap-bukkit:${pnLibraryVersion}"
     compileOnly "io.github.pnfolder:pnlibrary-api:${pnLibraryVersion}"
+    compileOnly('com.discordsrv:discordsrv:1.30.5') { transitive = false }
 }
 
 java {

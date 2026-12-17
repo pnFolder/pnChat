@@ -3,6 +3,7 @@ package ru.privatenull.chat;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
+import ru.privatenull.integration.discord.DiscordBridge;
 import ru.privatenull.pnChatPlugin;
 
 import java.util.ArrayList;
@@ -12,10 +13,15 @@ public class ChatMessageService {
 
     private final pnChatPlugin plugin;
     private final ChatFormatter formatter;
+    private volatile DiscordBridge discordBridge = DiscordBridge.NONE;
 
     public ChatMessageService(pnChatPlugin plugin, ChatFormatter formatter) {
         this.plugin = plugin;
         this.formatter = formatter;
+    }
+
+    public void setDiscordBridge(DiscordBridge discordBridge) {
+        this.discordBridge = discordBridge != null ? discordBridge : DiscordBridge.NONE;
     }
 
     public void dispatchLocalChat(AsyncPlayerChatEvent event, Player sender, String message) {
@@ -30,6 +36,7 @@ public class ChatMessageService {
         int radius = plugin.getConfig().getInt("radius", 100);
         String formatted = formatter.format(sender, "local", message);
         sendToConsole(formatted);
+        discordBridge.forward(sender, "local", message);
         List<Player> recipients = new ArrayList<>();
 
         for (Player player : sender.getWorld().getPlayers()) {
@@ -66,6 +73,7 @@ public class ChatMessageService {
 
         String formatted = formatter.format(sender, "global", message);
         sendToConsole(formatted);
+        discordBridge.forward(sender, "global", message);
         for (Player player : Bukkit.getOnlinePlayers()) {
             player.sendMessage(formatted);
         }
@@ -85,6 +93,7 @@ public class ChatMessageService {
 
         String formatted = formatter.format(sender, "admin", message);
         sendToConsole(formatted);
+        discordBridge.forward(sender, "admin", message);
         for (Player player : Bukkit.getOnlinePlayers()) {
             if (player.hasPermission("pnchat.admin")) {
                 player.sendMessage(formatted);
