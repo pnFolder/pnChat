@@ -3,6 +3,29 @@
   "product": "pnchat",
   "releases": [
     {
+      "version": "1.2.4",
+      "channel": "stable",
+      "description": "Интеграция с DiscordSRV: сообщения уходят в Discord после модерации, каналы настраиваются в config.yml; исправления фильтров чата.",
+      "changelogUrl": "https://github.com/PnFolder/pnChat/blob/main/.pnlibrary/changelogs/1.2.4.md",
+      "publishedAt": "2026-12-17T11:05:27Z",
+      "api": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "artifacts": [
+        {
+          "file": "pnChat-1.2.4.jar",
+          "platform": "BUKKIT",
+          "java": {
+            "minimum": 21
+          },
+          "url": "https://github.com/PnFolder/pnChat/releases/download/v1.2.4/pnChat-1.2.4.jar",
+          "sha256": "3c590a649891aa66d3da29be50094b36a4e2ffb76b38771d4bef5d5e733797c2",
+          "size": 440543
+        }
+      ]
+    },
+    {
       "version": "1.2.3",
       "channel": "stable",
       "description": "Подключение к pnLibrary 0.1.0-dev.10.",
